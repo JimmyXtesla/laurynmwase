@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lauryn </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#ffffff', 
+                        surface: '#fafafa',
+                        primary: '#000000',    
+                        secondary: '#171717',  
+                        text: '#404040',       
+                        muted: '#a3a3a3',     
+                        accent: '#f59e0b',     
+                        highlight: '#fbbf24',  
+                        fire: '#ea580c',       
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)', 
+                        'gradient-hover': 'linear-gradient(135deg, #fbbf24 0%, #f97316 100%)',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 30px rgba(0, 0, 0, 0.04)',
+                        'hard': '4px 4px 0px 0px rgba(0,0,0,1)', 
+                        'glow': '0 0 25px rgba(245, 158, 11, 0.4)', 
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                }
+                }            }
+}
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #f59e0b, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        ::selection {
+            background-color: #000;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-background text-text font-sans overflow-hidden">
+
+    <!-- Navigation Dots -->
+    <nav class="fixed right-8 top-1/2 transform -translate-y-1/2 z-50 hidden md:flex flex-col gap-6">
+        <a href="#home" class="nav-dot w-3 h-3 rounded-full bg-slate-200 hover:bg-black transition-all duration-300" aria-label="Home"></a>
+        <a href="#about" class="nav-dot w-3 h-3 rounded-full bg-slate-200 hover:bg-black transition-all duration-300" aria-label="About"></a>
+        <a href="#services" class="nav-dot w-3 h-3 rounded-full bg-slate-200 hover:bg-black transition-all duration-300" aria-label="Services"></a>
+        <a href="#projects" class="nav-dot w-3 h-3 rounded-full bg-slate-200 hover:bg-black transition-all duration-300" aria-label="Projects"></a>
+        <a href="#experience" class="nav-dot w-3 h-3 rounded-full bg-slate-200 hover:bg-black transition-all duration-300" aria-label="Experience"></a>
+        <a href="#contact" class="nav-dot w-3 h-3 rounded-full bg-slate-200 hover:bg-black transition-all duration-300" aria-label="Contact"></a>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="fixed top-0 left-0 w-full p-6 z-50 flex justify-between items-center md:hidden bg-white/90 backdrop-blur-md border-b border-neutral-100">
+        <span class="font-extrabold text-xl text-black tracking-tighter">DEV<span class="text-accent">.</span></span>
+        <a href="#contact" class="text-sm font-bold text-black border-b-2 border-accent">Contact</a>
+    </div>
+
+    <!-- Main Scroll Container -->
+    <main class="h-screen w-full overflow-y-scroll snap-y snap-mandatory scroll-smooth no-scrollbar relative z-10" id="scroll-container">
+
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="h-screen w-full snap-start flex items-center justify-center relative overflow-hidden bg-white">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+            <div class="absolute top-10 right-10 w-72 h-72 bg-orange-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-80 h-80 bg-neutral-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
+
+            <div class="container mx-auto px-6 max-w-5xl fade-in-section z-10">
+                <div class="inline-block px-4 py-2 mb-6 border-2 border-black bg-white shadow-hard text-black text-xs font-bold tracking-widest uppercase">
+                    <i class="fa-solid fa-circle text-accent text-[8px] mr-2 align-middle"></i> Available for work
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-extrabold text-primary tracking-tight leading-[1.05] mb-6">
+                    I am  <span class="text-gradient">Lauryn</span><br>
+                    Mwase
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-text max-w-2xl font-light mb-10 leading-relaxed">
+                    Full Stack Developer X Cybersecurity Enthusiast.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#projects" class="px-8 py-4 bg-black text-white font-bold rounded-none hover:bg-accent hover:text-black hover:shadow-glow transition-all duration-300">
+                        Explore Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-white border-2 border-black text-primary font-bold rounded-none hover:bg-neutral-100 transition-colors duration-300">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT & SKILLS -->
+        <section id="about" class="h-screen w-full snap-start flex items-center justify-center bg-surface relative">
+            <div class="container mx-auto px-6 max-w-6xl fade-in-section">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-full md:h-auto items-center">
+                    
+                    <div class="md:col-span-12 lg:col-span-5">
+                        <span class="text-accent font-bold uppercase tracking-widest text-sm mb-2 block">Who I Am</span>
+                        <h2 class="text-4xl font-bold text-primary mb-6">Precision meets <br>creativity.</h2>
+                        <p class="text-text leading-relaxed text-lg mb-6">
+                            I specialize in the intersection of design and engineering. My approach is minimalist but impactful stripping away the unnecessary to focus on speed and usability.
+                        </p>
+                        <p class="text-text leading-relaxed text-lg">
+                            <strong>Efficiency is my currency.</strong>
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Skill Card 1 -->
+                        <div class="p-6 bg-white border-2 border-transparent hover:border-black shadow-soft hover:shadow-hard transition-all duration-300 group">
+                            <i class="fa-brands fa-react text-3xl text-black mb-4 group-hover:text-accent transition-colors"></i>
+                            <h3 class="text-lg font-bold text-primary">Frontend</h3>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">React</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">TypeScript</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">Tailwind</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">Next.js</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">Javascript</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Card 2 -->
+                        <div class="p-6 bg-white border-2 border-transparent hover:border-black shadow-soft hover:shadow-hard transition-all duration-300 group">
+                            <i class="fa-solid fa-server text-3xl text-black mb-4 group-hover:text-accent transition-colors"></i>
+                            <h3 class="text-lg font-bold text-primary">Backend</h3>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">Node.js</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">Go</span>
+                                <span class="px-2 py-1 bg-neutral-100 text-xs font-bold uppercase rounded-none text-neutral-600">SQL</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Card 3 -->
+                        <div class="p-6 bg-white border-2 border-transparent hover:border-black shadow-soft hover:shadow-hard transition-all duration-300 group sm:col-span-2">
+                            <div class="flex items-center gap-4 mb-3">
+                                <i class="fa-solid fa-cloud text-3xl text-black group-hover:text-accent transition-colors"></i>
+                                <h3 class="text-lg font-bold text-primary">DevOps & Cloud</h3>
+                            </div>
+                            <p class="text-sm text-muted">Deploying scalable architectures using Docker and CI/CD pipelines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES -->
+        <section id="services" class="min-h-screen w-full snap-start flex items-center justify-center bg-white py-20">
+            <div class="container mx-auto px-6 max-w-6xl fade-in-section">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-bold uppercase tracking-widest text-sm">Services</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-primary mt-2">What I Deliver</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-surface p-10 shadow-soft hover:shadow-hard transition-all duration-300 border-t-4 border-black group">
+                        <div class="w-14 h-14 bg-black rounded-none flex items-center justify-center mb-6 text-white text-2xl group-hover:bg-accent group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Development</h3>
+                        <p class="text-text leading-relaxed">
+                            Building complex, data-driven web applications from scratch. I handle everything from database design to the final pixel.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-surface p-10 shadow-soft hover:shadow-hard transition-all duration-300 border-t-4 border-accent group">
+                        <div class="w-14 h-14 bg-black rounded-none flex items-center justify-center mb-6 text-white text-2xl group-hover:bg-accent group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-plug"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">API Integration</h3>
+                        <p class="text-text leading-relaxed">
+                            Creating robust REST and GraphQL APIs. I ensure your systems talk to each other securely and efficiently.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-surface p-10 shadow-soft hover:shadow-hard transition-all duration-300 border-t-4 border-fire group">
+                        <div class="w-14 h-14 bg-black rounded-none flex items-center justify-center mb-6 text-white text-2xl group-hover:bg-accent group-hover:text-black transition-colors">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Optimization</h3>
+                        <p class="text-text leading-relaxed">
+                            Auditing and refactoring existing applications to improve load times, SEO ranking, and overall user experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS -->
+        <section id="projects" class="h-screen w-full snap-start flex items-center justify-center bg-surface">
+            <div class="container mx-auto px-6 fade-in-section flex flex-col justify-center h-full">
+                
+                <div class="flex justify-between items-end mb-10 max-w-6xl mx-auto w-full">
+                    <div>
+                        <span class="text-accent font-bold uppercase tracking-widest text-sm">Portfolio</span>
+                        <h2 class="text-4xl font-bold text-primary mt-2">Selected Work</h2>
+                    </div>
+                    <!-- Navigation arrows -->
+                    <div class="hidden md:flex gap-3">
+                        <button id="prevBtn" class="w-12 h-12 border-2 border-neutral-300 flex items-center justify-center hover:border-black hover:bg-black hover:text-white transition duration-300"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button id="nextBtn" class="w-12 h-12 border-2 border-neutral-300 flex items-center justify-center hover:border-black hover:bg-black hover:text-white transition duration-300"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Slider -->
+                <div id="project-slider" class="flex gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-10 w-full pl-6 md:pl-[calc((100vw-1152px)/2)]">
+                    
+                    <!-- Project 1 -->
+                    <div class="min-w-[85vw] md:min-w-[550px] snap-center bg-white border-l-4 border-black p-8 shadow-soft hover:shadow-hard transition duration-500 group cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition">
+                            <i class="fa-solid fa-building-columns text-9xl text-black"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-accent mb-2 block">Fintech</span>
+                            <h3 class="text-3xl font-bold text-primary mb-4 group-hover:text-accent transition">MOBILE Banking App</h3>
+                            <p class="text-text mb-6 leading-relaxed max-w-sm">
+                                A high-throughput banking integration layer handling 1k+ requests per second. Built with security and concurrency in mind.
+                            </p>
+                            <div class="flex gap-2 mb-8">
+                                <span class="px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wide">Javascript</span>
+                                <span class="px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wide">gRPC</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center gap-2 font-bold text-primary hover:text-accent transition underline decoration-2 decoration-accent underline-offset-4">
+                                View Case Study <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="min-w-[85vw] md:min-w-[550px] snap-center bg-white border-l-4 border-accent p-8 shadow-soft hover:shadow-hard transition duration-500 group cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition">
+                            <i class="fa-solid fa-bag-shopping text-9xl text-black"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-fire mb-2 block">E-Commerce</span>
+                            <h3 class="text-3xl font-bold text-primary mb-4 group-hover:text-fire transition">Luxe Market</h3>
+                            <p class="text-text mb-6 leading-relaxed max-w-sm">
+                                Headless e-commerce template designed for extreme performance and SEO. Sub-second load times.
+                            </p>
+                            <div class="flex gap-2 mb-8">
+                                <span class="px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wide">Next.js</span>
+                                <span class="px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wide">Stripe</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center gap-2 font-bold text-primary hover:text-fire transition underline decoration-2 decoration-fire underline-offset-4">
+                                View Live Demo <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="min-w-[85vw] md:min-w-[550px] snap-center bg-white border-l-4 border-fire p-8 shadow-soft hover:shadow-hard transition duration-500 group cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition">
+                            <i class="fa-solid fa-chart-pie text-9xl text-black"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-black mb-2 block">SaaS</span>
+                            <h3 class="text-3xl font-bold text-primary mb-4 group-hover:text-muted transition">Net Stream</h3>
+                            <p class="text-text mb-6 leading-relaxed max-w-sm">
+                                A platform for streaming.
+                            </p>
+                            <div class="flex gap-2 mb-8">
+                                <span class="px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wide">Js</span>
+                                <span class="px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wide">Firebase</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center gap-2 font-bold text-primary hover:text-muted transition underline decoration-2 decoration-black underline-offset-4">
+                                View Case Study <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCE -->
+        <section id="experience" class="min-h-screen w-full snap-start flex items-center justify-center bg-white py-20">
+            <div class="container mx-auto px-6 max-w-4xl fade-in-section">
+                <div class="mb-12">
+                    <span class="text-accent font-bold uppercase tracking-widest text-sm">Resume</span>
+                    <h2 class="text-4xl font-bold text-primary mt-2">Experience</h2>
+                </div>
+
+                <div class="space-y-10 border-l-4 border-neutral-200 ml-3 pl-8 relative">
+                    
+                    <!-- Job 1 -->
+                    <div class="relative group">
+                        <div class="absolute -left-[44px] top-1 h-6 w-6 rounded-none bg-black border-4 border-white group-hover:bg-accent transition-colors"></div>
+                        <span class="text-xs font-bold bg-neutral-100 px-2 py-1 text-neutral-600 uppercase">2024 - Present</span>
+                        <h3 class="text-2xl font-bold text-primary mt-3">Facilitator</h3>
+                        <p class="text-fire font-bold mb-3">Hello Tomorrow Project  </p>
+                        <p class="text-text leading-relaxed max-w-2xl">
+                            Tutoring students on scratch programming language and the basics of Python development.
+                        </p>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="relative group">
+                        <div class="absolute -left-[44px] top-1 h-6 w-6 rounded-none bg-neutral-400 border-4 border-white group-hover:bg-accent transition-colors"></div>
+                        <span class="text-xs font-bold bg-neutral-100 px-2 py-1 text-neutral-600 uppercase">2025</span>
+                        <h3 class="text-2xl font-bold text-primary mt-3">C++ developer intern</h3>
+                        <p class="text-fire font-bold mb-3">Company</p>
+                        <p class="text-text leading-relaxed max-w-2xl">
+                            Developed modules in C++ for a high-frequency School management platform. Improved performance by optimizing algorithms and data structures.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT -->
+        <section id="contact" class="h-screen w-full snap-start flex items-center justify-center bg-surface">
+            <div class="container mx-auto px-6 max-w-xl fade-in-section">
+                <div class="text-center mb-10">
+                    <span class="text-accent font-bold uppercase tracking-widest text-sm">Get in Touch</span>
+                    <h2 class="text-4xl font-bold text-primary mt-2 mb-2">Start a project.</h2>
+                    <p class="text-text">I'm currently available for freelance projects.</p>
+                </div>
+
+                <form class="space-y-5 bg-white p-8 border-2 border-neutral-100 shadow-hard">
+                    <div class="grid grid-cols-2 gap-5">
+                        <div class="group">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1 group-focus-within:text-black transition">Name</label>
+                            <input type="text" class="w-full bg-neutral-50 border-b-2 border-neutral-200 px-4 py-3 text-primary focus:outline-none focus:border-accent focus:bg-white transition-all rounded-none placeholder-neutral-300" placeholder="Jane Doe">
+                        </div>
+                        <div class="group">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1 group-focus-within:text-black transition">Email</label>
+                            <input type="email" class="w-full bg-neutral-50 border-b-2 border-neutral-200 px-4 py-3 text-primary focus:outline-none focus:border-accent focus:bg-white transition-all rounded-none placeholder-neutral-300" placeholder="jane@example.com">
+                        </div>
+                    </div>
+                    <div class="group">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1 group-focus-within:text-black transition">Message</label>
+                        <textarea rows="4" class="w-full bg-neutral-50 border-b-2 border-neutral-200 px-4 py-3 text-primary focus:outline-none focus:border-accent focus:bg-white transition-all rounded-none placeholder-neutral-300" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    
+                    <button class="w-full bg-black text-white font-bold py-4 rounded-none hover:bg-gradient-primary hover:text-black hover:shadow-glow transition-all duration-300 uppercase tracking-widest text-sm">
+                        Send Message
+                    </button>
+                </form>
+
+                <div class="mt-12 flex justify-center gap-8 text-neutral-400">
+                    <a href="#" class="hover:text-black transition text-2xl"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-black transition text-2xl"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-black transition text-2xl"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="hover:text-black transition text-2xl"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const sections = document.querySelectorAll('section');
+            const navDots = document.querySelectorAll('.nav-dot');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navDots.forEach(dot => {
+                            if (dot.getAttribute('href') === `#${id}`) {
+                                dot.classList.add('bg-black', 'scale-125');
+                                dot.classList.remove('bg-slate-200');
+                            } else {
+                                dot.classList.remove('bg-black', 'scale-125');
+                                dot.classList.add('bg-slate-200');
+                            }
+                        });
+
+                        const content = entry.target.querySelector('.fade-in-section');
+                        if(content) content.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            sections.forEach(section => observer.observe(section));
+
+            const slider = document.getElementById('project-slider');
+            if(slider) {
+                document.getElementById('nextBtn').addEventListener('click', () => {
+                    slider.scrollBy({ left: 500, behavior: 'smooth' });
+                });
+                document.getElementById('prevBtn').addEventListener('click', () => {
+                    slider.scrollBy({ left: -500, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
